@@ -83,7 +83,7 @@ int read_procs(ProcData *list, int max_count) {
     while ((ent = readdir(d)) != NULL && count < max_count) {
         if (!is_num(ent->d_name)) continue;
 
-        char path[256];
+        char path[512];
         snprintf(path, sizeof(path), "/proc/%s/status", ent->d_name);
 
         FILE *f = fopen(path, "r");
